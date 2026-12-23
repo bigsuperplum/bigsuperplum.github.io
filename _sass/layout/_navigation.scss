@@ -205,11 +205,16 @@
   }
 
   .visible-links {
-    display: table;
+    display: flex;
+    align-items: center;
+
+    #lang-switch {
+      margin-left: auto;
+    }
 
     li {
-      display: table-cell;
-      vertical-align: middle;
+      display: block;
+      flex: 0 0 auto;
 
       &:first-child {
         font-weight: bold;
