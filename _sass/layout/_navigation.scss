@@ -176,6 +176,24 @@
   position: relative;
   min-width: 250px;
   background: var(--global-bg-color);
+  /* Reserve a fixed area on the right for the language + theme toggles so they
+     never move when menu labels change length (e.g. EN <-> ZH). */
+  padding-right: 160px;
+
+  .visible-links > li.persist.tail {
+    display: block;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .visible-links > #theme-toggle {
+    right: 0;
+  }
+
+  .visible-links > #lang-switch {
+    right: 43px;
+  }
 
   a,
   #theme-toggle > button {
@@ -194,7 +212,7 @@
     position: absolute;
     top: 0;
     height: 2.5rem;
-    right: 0;
+    right: 160px;
     padding: 0 0.5rem;
     border: 0;
     outline: none;
@@ -205,16 +223,11 @@
   }
 
   .visible-links {
-    display: flex;
-    align-items: center;
-
-    #lang-switch {
-      margin-left: auto;
-    }
+    display: table;
 
     li {
-      display: block;
-      flex: 0 0 auto;
+      display: table-cell;
+      vertical-align: middle;
 
       &:first-child {
         font-weight: bold;
